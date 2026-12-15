@@ -1,0 +1,71 @@
+# An example project that uses the SciLean libraries. Fork it to start your own.
+#
+# This is the same setup as `lakefile.lean`, written in TOML, which is enough for most projects.
+# To use it, delete `lakefile.lean` and rename this file to `lakefile.toml`. (`lakefile.lean` can also
+# run Lean code, for instance to build C code of your own.)
+#
+# Each library has a section below with its `require` and the executable of its example. To leave a
+# library out, delete its section and its file in `SciLeanExample/`. NumLean is used by all the others,
+# so it stays.
+
+name = "SciLeanExample"
+defaultTargets = ["SciLeanExample"]
+# NumLean's C compiler flags, which every package that uses NumLean needs. `-mfma` turns `fma` into
+# one instruction; `-ffp-contract=off` keeps the compiler from fusing `a * b + c` into an `fma`,
+# which would change the rounding that NumLean's proofs are about.
+moreLeancArgs = ["-mfma", "-ffp-contract=off"]
+
+# The examples, one file per library in `SciLeanExample/`.
+[[lean_lib]]
+name = "SciLeanExample"
+globs = ["SciLeanExample.+"]
+
+# NumLean: arrays and numerical code written once for ℝ, Float64 and Float32, with proofs.
+
+[[require]]
+name = "NumLean"
+git = "git@github.com:scilean/NumLean.git"
+rev = "v4.37.0-rc2"
+
+# `lake exe numlean [n]`
+[[lean_exe]]
+name = "numlean"
+root = "SciLeanExample.NumLean"
+
+# NumLeanOpenCL: NumLean's operations on a GPU, through OpenCL.
+
+[[require]]
+name = "NumLeanOpenCL"
+git = "git@github.com:scilean/NumLeanOpenCL.git"
+rev = "v4.37.0-rc2"
+
+# `lake exe opencl [n] [steps]`
+[[lean_exe]]
+name = "opencl"
+root = "SciLeanExample.NumLeanOpenCL"
+# the OpenCL runtime is a native library, linked into the executable
+moreLinkLibs = ["@NumLeanOpenCL/libNumLeanOpenCLNative"]
+
+# NumLeanAD: derivatives of NumLean programs.
+
+[[require]]
+name = "NumLeanAD"
+git = "git@github.com:scilean/LeanAD.git"
+rev = "v4.37.0-rc2"
+
+# `lake exe ad [n]`
+[[lean_exe]]
+name = "ad"
+root = "SciLeanExample.NumLeanAD"
+
+# SciLean: numerical methods. Its example uses NumLeanAD for the gradient.
+
+[[require]]
+name = "SciLean"
+git = "git@github.com:scilean/SciLean.git"
+rev = "v4.37.0-rc2"
+
+# `lake exe scilean [n]`
+[[lean_exe]]
+name = "scilean"
+root = "SciLeanExample.SciLean"
