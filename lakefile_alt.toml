@@ -24,7 +24,7 @@ globs = ["SciLeanExample.+"]
 
 [[require]]
 name = "NumLean"
-git = "git@github.com:scilean/NumLean.git"
+git = "https://github.com/scilean/NumLean.git"
 rev = "v4.37.0-rc2"
 
 # `lake exe numlean [n]`
@@ -36,7 +36,7 @@ root = "SciLeanExample.NumLean"
 
 [[require]]
 name = "NumLeanOpenCL"
-git = "git@github.com:scilean/NumLeanOpenCL.git"
+git = "https://github.com/scilean/NumLeanOpenCL.git"
 rev = "v4.37.0-rc2"
 
 # `lake exe opencl [n] [steps]`
@@ -50,7 +50,7 @@ moreLinkLibs = ["@NumLeanOpenCL/libNumLeanOpenCLNative"]
 
 [[require]]
 name = "NumLeanAD"
-git = "git@github.com:scilean/LeanAD.git"
+git = "https://github.com/scilean/NumLeanAD.git"
 rev = "v4.37.0-rc2"
 
 # `lake exe ad [n]`
@@ -62,7 +62,7 @@ root = "SciLeanExample.NumLeanAD"
 
 [[require]]
 name = "SciLean"
-git = "git@github.com:scilean/SciLean.git"
+git = "https://github.com/scilean/SciLean.git"
 rev = "v4.37.0-rc2"
 
 # `lake exe scilean [n]`

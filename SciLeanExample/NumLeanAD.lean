@@ -1,4 +1,9 @@
+/-
+Copyright (c) 2026 SciLean contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import NumLeanAD
+import SciLeanExample.Sci
 
 /-!
 # NumLeanAD
@@ -55,4 +60,4 @@ def main (args : List String) : IO Unit := do
   let g := gradQuad A x
   let e := (2 : Float64) • (A *ᵥ x)
   IO.println s!"n = {n}, the gradient of ⟪x, A x⟫ at Float64"
-  IO.println s!"  ‖∇ - 2 A x‖₂ / ‖2 A x‖₂ = {‖g - e‖₂ / ‖e‖₂}"
+  IO.println s!"  ‖∇ - 2 A x‖₂ / ‖2 A x‖₂ = {sci (‖g - e‖₂ / ‖e‖₂)}"

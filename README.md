@@ -48,7 +48,8 @@ can also run Lean code, for instance to build C code of your own.
 
 Each library has its own section in the lakefile, with its `require` and its executable. To leave a library
 out, delete its section and its file in `SciLeanExample/`, then run `lake update`, which also removes it from
-`lake-manifest.json`. NumLean is used by all the others, so it stays.
+`lake-manifest.json`. NumLean is used by all the others, so it stays, and so does `SciLeanExample/Sci.lean`, the printing
+of numbers that all the executables use.
 
 ## Starting your own project
 

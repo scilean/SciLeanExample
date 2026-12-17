@@ -1,5 +1,10 @@
+/-
+Copyright (c) 2026 SciLean contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+-/
 import SciLean
 import NumLeanAD
+import SciLeanExample.Sci
 
 /-!
 # SciLean
@@ -49,4 +54,4 @@ def main (args : List String) : IO Unit := do
   let b : Float64^[n] := Tensor.ofFn fun _ => 1
   let r := Optim.minimize (energyFg A b) (Tensor.ofFn fun _ => 0)
   IO.println s!"n = {n}, L-BFGS at Float64: {repr r.status} after {r.iterations} iterations"
-  IO.println s!"  ‖A x - b‖₂ / ‖b‖₂ = {‖A *ᵥ r.x - b‖₂ / ‖b‖₂}"
+  IO.println s!"  ‖A x - b‖₂ / ‖b‖₂ = {sci (‖A *ᵥ r.x - b‖₂ / ‖b‖₂)}"

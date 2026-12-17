@@ -25,7 +25,7 @@ lean_lib SciLeanExample where
 
 -- NumLean: arrays and numerical code written once for ℝ, Float64 and Float32, with proofs.
 
-require NumLean from git "git@github.com:scilean/NumLean.git" @ "v4.37.0-rc2"
+require NumLean from git "https://github.com/scilean/NumLean.git" @ "v4.37.0-rc2"
 
 /-- `lake exe numlean [n]` -/
 lean_exe numlean where
@@ -33,7 +33,7 @@ lean_exe numlean where
 
 -- NumLeanOpenCL: NumLean's operations on a GPU, through OpenCL.
 
-require NumLeanOpenCL from git "git@github.com:scilean/NumLeanOpenCL.git" @ "v4.37.0-rc2"
+require NumLeanOpenCL from git "https://github.com/scilean/NumLeanOpenCL.git" @ "v4.37.0-rc2"
 
 /-- `lake exe opencl [n] [steps]` -/
 lean_exe opencl where
@@ -43,7 +43,7 @@ lean_exe opencl where
 
 -- NumLeanAD: derivatives of NumLean programs.
 
-require NumLeanAD from git "git@github.com:scilean/LeanAD.git" @ "v4.37.0-rc2"
+require NumLeanAD from git "https://github.com/scilean/NumLeanAD.git" @ "v4.37.0-rc2"
 
 /-- `lake exe ad [n]` -/
 lean_exe ad where
@@ -51,7 +51,7 @@ lean_exe ad where
 
 -- SciLean: numerical methods. Its example uses NumLeanAD for the gradient.
 
-require SciLean from git "git@github.com:scilean/SciLean.git" @ "v4.37.0-rc2"
+require SciLean from git "https://github.com/scilean/SciLean.git" @ "v4.37.0-rc2"
 
 /-- `lake exe scilean [n]` -/
 lean_exe scilean where
